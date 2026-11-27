@@ -84,6 +84,8 @@ autocmd FileType vim
       \ softtabstop=4                       " 插入空格时用 4 个空格
       \ autoindent                          " 继承上一行缩进
       \ smartindent                         " 智能缩进
+" tcl 文件中短杠认为是单词的一部分
+autocmd FileType tcl setlocal iskeyword+=-
 
 set tabline=%!GlobalTabLine()               " 自定义多标签页的样式
 set guitablabel=%N%M%t                      " 单个标签页的显示格式
