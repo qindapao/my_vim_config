@@ -43,6 +43,11 @@ function! GlobalTabLine()
 endfunction
 
 " --------------------- 设置 --------------------------------------------------
+" sh 默认为 Bash 语法
+let g:is_bash = 1
+let g:sh_no_error = 1
+" 函数/heredoc 语法折叠
+let g:sh_fold_enabled = 3
 
 set linespace=0                             " 设置行间距为0
 set columns=280                             " 设置vim打开的时候的窗口宽度（单位为字符）
