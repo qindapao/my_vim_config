@@ -7,14 +7,14 @@ vim configuration file for my personal use
 
 + [vim最新的安装包下载](#vim最新的安装包下载)
 + [特殊插件安装备忘](#特殊插件安装备忘)
-    * [1 vim-plug](#1-vim-plug)
-    * [2 rbong/vim-flog](#2-rbongvim-flog)
-    * [3 coc.nvim](#3-cocnvim)
-    * [4 markdown2ctags](#4-markdown2ctags)
+	* [1 vim-plug](#1-vim-plug)
+	* [2 rbong/vim-flog](#2-rbongvim-flog)
+	* [3 coc.nvim](#3-cocnvim)
+	* [4 markdown2ctags](#4-markdown2ctags)
 + [语法检查和格式化器](#语法检查和格式化器)
-    * [1 bash](#1-bash)
-        - [1.1 shell-check](#11-shell-check)
-        - [1.2 shfmt](#12-shfmt)
+	* [1 bash](#1-bash)
+		- [1.1 shell-check](#11-shell-check)
+		- [1.2 shfmt](#12-shfmt)
 + [在windows下为vim的配置文件创建符号链接](#在windows下为vim的配置文件创建符号链接)
 + [交换esc和caps lock的键位](#交换esc和caps-lock的键位)
 + [gtags](#gtags)
@@ -29,6 +29,8 @@ vim configuration file for my personal use
 # vim最新的安装包下载
 
 https://github.com/vim/vim-win32-installer/releases
+
+想让多个 Vim 版本共存，可以下 zip 绿色版，免安装。
 
 目前我稳定使用的版本是补丁`1-16`。然后现在开始试用最新版本的补丁。老版本的`Gvim`无法适配最新的`python`。
 只能安装`python3.12`。

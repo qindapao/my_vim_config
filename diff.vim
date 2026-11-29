@@ -59,9 +59,13 @@ endfunction
 command! -nargs=? Diff call GitDiff(<q-args>)
 
 " ----------------------------------------------------------------------------
-" 开启精细化的行内对比 indent-heuristic 默认开启
-" 但是当前没有补丁(9.1.1243)所以下面的行无效
-" set diffopt+=inline:char
+" 9.2：inline:char / indent-heuristic 已是默认值，不用再设
+" 这里只补「diff 算法」和「行内配对」；9.1 走 else 分支，保持原样
+if has('patch-9.2.0')
+    set diffopt+=algorithm:histogram,linematch:60
+    " 可选：hunk 上下文从 6 行收紧到 3 行，review 更紧凑
+    " set diffopt+=context:3
+endif
 
 " =====================File: diff.vim }======================= 对比相关 ================================================
 

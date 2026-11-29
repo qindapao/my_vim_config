@@ -70,7 +70,11 @@ Plug 'jszakmeister/markdown2ctags'
 " Plug 'kkoomen/vim-doge', { 'do': { -> doge#install() } }
 Plug 'qindapao/vim-startify'                                                   " vim的开始页
 Plug 'qindapao/vim-lastplace'                                                  " 打开文件的上次位置
-Plug 'qindapao/diffchar.vim'                                                   " 更明显的对比
+" 9.1 老版本没有原生的 inline:char，用 diffchar 补；
+" 9.2 起用内置 inline:char，不再加载插件（避免重复高亮）
+if !has('patch-9.1.1243')
+    Plug 'qindapao/diffchar.vim'                                               " 更明显的对比
+endif
 " Plug 'terryma/vim-multiple-cursors'                                            " vim的多光标插件
 Plug 'qindapao/vim-visual-multi'                                               " 这个插件比上面插件更轻便更快
 " qindapao/colorizer这个插件的性能特别低!暂时不要打开,会导致gvim在处理大文件时候拆分窗口和TAB标签页的处理都非常缓慢
