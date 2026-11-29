@@ -1,20 +1,18 @@
-
 # my_vim_config
 vim configuration file for my personal use
-
 
 <!-- vim-markdown-toc GFM -->
 
 + [vim最新的安装包下载](#vim最新的安装包下载)
 + [特殊插件安装备忘](#特殊插件安装备忘)
-	* [1 vim-plug](#1-vim-plug)
-	* [2 rbong/vim-flog](#2-rbongvim-flog)
-	* [3 coc.nvim](#3-cocnvim)
-	* [4 markdown2ctags](#4-markdown2ctags)
+    * [1 vim-plug](#1-vim-plug)
+    * [2 rbong/vim-flog](#2-rbongvim-flog)
+    * [3 coc.nvim](#3-cocnvim)
+    * [4 markdown2ctags](#4-markdown2ctags)
 + [语法检查和格式化器](#语法检查和格式化器)
-	* [1 bash](#1-bash)
-		- [1.1 shell-check](#11-shell-check)
-		- [1.2 shfmt](#12-shfmt)
+    * [1 bash](#1-bash)
+        - [1.1 shell-check](#11-shell-check)
+        - [1.2 shfmt](#12-shfmt)
 + [在windows下为vim的配置文件创建符号链接](#在windows下为vim的配置文件创建符号链接)
 + [交换esc和caps lock的键位](#交换esc和caps-lock的键位)
 + [gtags](#gtags)
@@ -72,7 +70,6 @@ set VIM_KEYCODE_TRANS_STRATEGY=classic
 `autocmd GUIEnter * call test_mswin_event('set_keycode_trans_strategy', {'strategy': 'experimental'})`
 
 一定要等GUI加载完成后才能调用函数，不然在初始化阶段是不会生效的。
-
 
 # 特殊插件安装备忘
 
@@ -142,24 +139,22 @@ extensitions
 
 >completor这个插件比较特别，我发现它可以补全中文上下文，但是`coc.nvim`都不行。所以`completor`这个插件还是很有价值的，目前我在公司就是用的是这个插件。
 
-
-
 ## 4 markdown2ctags
 
 原始的tagbar插件无法显示markdown格式的大纲，需要配合这个插件一起使用。
 安装后需要设置可执行文件的位置:
 
-```
+```vim
 \ 'ctagsbin' : 'C:/Users/pc/.vim/plugged/markdown2ctags/markdown2ctags.py',
 ```
-其它的配置见`_vimrc`文件中的内容。
 
+其它的配置见`_vimrc`文件中的内容。
 
 # 语法检查和格式化器
 
 vim的个人插件目录的配置
 
-```
+```txt
 C:\Users\pc\.vim
     bundle
     shellcheck.exe
@@ -167,22 +162,22 @@ C:\Users\pc\.vim
 ```
 
 ## 1 bash
+
 ### 1.1 shell-check
+
 >bash的语法检查器
 
 https://www.shellcheck.net/
 https://github.com/koalaman/shellcheck
 
-
 **windows**: shellcheck-v0.9.0.zip
 set shellcheck.exe to PATH
 
 ### 1.2 shfmt
+
 >bash的自动化格式器
 
 https://github.com/mvdan/sh => shfmt_v3.7.0_windows_amd64.exe
-
-
 
 # 在windows下为vim的配置文件创建符号链接
 
@@ -226,11 +221,6 @@ Mode                 LastWriteTime         Length Name
 -a---l         2024/1/19     23:54              0 complete_list_sh.vim
 -a---l         2024/1/19     23:54              0 complete_list_zim.vim
 -a---l         2024/1/19     23:54              0 keybinding_help.vim
--a---l         2024/1/19     23:54              0 complete_list_all.vim
--a---l         2024/1/19     23:54              0 complete_list_python.vim
--a---l         2024/1/19     23:54              0 complete_list_sh.vim
--a---l         2024/1/19     23:54              0 complete_list_zim.vim
--a---l         2024/1/19     23:54              0 keybinding_help.vim
 -a---l         2024/1/12     22:34              0 _vimrc
 
 
@@ -240,7 +230,6 @@ PS E:\code\my_vim_config>
 为了安全起见，执行完脚本后应该恢复执行前的安全策略。可以在执行前使用这个获取当前的安全策略`Get-ExecutionPolicy`，然后使用`Set-ExecutionPolicy`设置回去。
 
 脚本归档在项目目录下：`mklink.ps1`
-
 
 # 交换esc和caps lock的键位
 
@@ -277,6 +266,7 @@ pip install pygments
 记得安装python模块的时候以管理员的身份运行。
 
 vim的配置文件中需要加入类似下面的配置：
+
 ```txt
 let $GTAGSLABEL = 'native-pygments'
 let $GTAGSCONF = '/path/to/share/gtags/gtags.conf'
@@ -298,22 +288,21 @@ https://github.com/universal-ctags/ctags
 可执行文件的下载地址：
 https://github.com/universal-ctags/ctags-win32
 
-
 如果我们需要为`ctags`指定配置文件，那么配置文件的路径是有要求的，可以参考这个链接： [ctags配置文件路径](https://docs.ctags.io/en/latest/option-file.html) 。
 
 在`windows`的系统上配置文件的路径大概如下：
 
-```bash
+```txt
 C:\Users\pc\ctags.d
 ```
-其实就是变量：`%HOMEDRIVE%%HOMEPATH%/ctags.d/`
 
+其实就是变量：`%HOMEDRIVE%%HOMEPATH%/ctags.d/`
 
 配置文件中的长名称和短名称都只能使用字母和数字，连 **下划线** 都不能使用。这里举一个范例：
 
 **C:\Users\pc\ctags.d\conf.ctags**:
 
-```bash
+```txt
 --langdef=txt
 --langmap=txt:.txt
 --regex-txt=/^(\={6}\s)(\S.+)(\s\={6})$/\2/h,heading/
@@ -329,8 +318,8 @@ C:\Users\pc\ctags.d
 --regex-zim=/^(\={4}\s)(\S.+)(\s\={4})$/.   \2/h,heading/
 --regex-zim=/^(\={3}\s)(\S.+)(\s\={3})$/.     \2/h,heading/
 --regex-zim=/^(\={2}\s)(\S.+)(\s\={2})$/.       \2/h,heading/
-
 ```
+
 比如上面这个例子中，如果`heading`写成了`Heading_L1`就不行。上面为了显示出标签的层级，所以在不同层级的标签前面加上了`.`符号来区分。我尝试只加空格或者是只有`TAB`键都不行，具体原因未明，不过多了一个`.`符号也没有变得难看先这样吧。在使用`tagbar`的时候也要注意下，默认情况下tagbar是按照名字来排序标签的，可能和我们的预期不符，可以在`tagbar`的界面的位置按`s`键切换为按照标签出现的顺序排列。上面还有一个非常需要注意的地方是中间的正则表达式必须写成`(\S.+)`才能匹配中文，如果直接写成`.+`是匹配不了中文的。
 
 目前还没有实现各级标签的折叠，不过这样也基本够用了，用空再折腾吧。
@@ -351,6 +340,7 @@ let g:tagbar_type_txt = {
     \ ]
 \ }
 ```
+
 更加详细的说明可以参考这个[网页](https://gqqnbig.me/2023/09/20/vim%E9%85%8D%E7%BD%AE%E9%92%A2%E9%93%81%E9%9B%84%E5%BF%83%E6%96%87%E6%A1%A3%E5%A4%A7%E7%BA%B2/)，要注意下`Universal Ctags`和原来那个老的ctag是不一样的。
 
 # git可执行文件的位置
@@ -364,12 +354,12 @@ let g:tagbar_type_txt = {
 ```
 vim
 ```
+
 目录下。
 
 其它资源
 
 https://hanleylee.com/articles/usage-of-vim-editor-basic/
-
 
 # 字体
 
@@ -389,6 +379,3 @@ https://hanleylee.com/articles/usage-of-vim-editor-basic/
 调整“重复延迟”和“重复速率”滑块以设置你想要的速度。
 
 点击“应用”然后“确定”保存更改。
-
-
-
