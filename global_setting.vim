@@ -123,7 +123,7 @@ set guicursor+=a:blinkon0                   " 编辑光标不闪烁
 set cursorline                              " 高亮当前行
 if has('termguicolors') | set termguicolors | endif
 
-set smoothscroll                            " 设置平滑滚动(vim9.1新增),不过目前没看出来效果是啥
+set smoothscroll                            " Vim 9.0 新增：Ctrl-E/Ctrl-Y 按屏幕行滚动 wrapped line
 
 if has('gui_running')
     " 目前这里无法回到上次的中文输入法,不知道原因

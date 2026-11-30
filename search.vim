@@ -133,19 +133,23 @@ nnoremap <leader>cfto :CtrlSFToggle<cr>|                                    " se
 nnoremap <leader>cfip :Rooter<cr> :CtrlSF -I <C-r><C-w><cr>|                " search: ctrlsf:项目级 不敏感,非全词
 nnoremap <leader>cfsp :Rooter<cr> :CtrlSF -S <C-r><C-w><cr>|                " search: ctrlsf:项目级 敏感,非全词
 " 目前发现敏感和全词必须配套使用,否则全词功能失效?
-nnoremap <leader>cfwp :Rooter<cr> :CtrlSF -S -W <C-r><C-w><cr>|             " search: ctrlsf:项目级 敏感,全词
+nnoremap <leader>cfwp :Rooter<cr> :CtrlSF -R -S '(?<![A-Za-z0-9_-])<C-r><C-w>(?![A-Za-z0-9_-])'<cr>
+                                                                            " search: ctrlsf:项目级 敏感,全词
 
 nnoremap <leader>cfic :CtrlSF -I <C-r><C-w><cr>|                            " search: ctrlsf:当前目录递归 不敏感,非全词
 nnoremap <leader>cfsc :CtrlSF -S <C-r><C-w><cr>|                            " search: ctrlsf:当前目录递归 敏感,非全词
-nnoremap <leader>cfwc :CtrlSF -S -W <C-r><C-w><cr>|                         " search: ctrlsf:当前目录递归 敏感,全词
+nnoremap <leader>cfwc :CtrlSF -R -S '(?<![A-Za-z0-9_-])<C-r><C-w>(?![A-Za-z0-9_-])'<cr>
+                                                                            " search: ctrlsf:当前目录递归 敏感,全词
 
 nnoremap <leader>cfid :CtrlSF -I <C-r><C-w> ./<cr>|                         " search: ctrlsf:仅限当前目录 不敏感,非全词
 nnoremap <leader>cfsd :CtrlSF -S <C-r><C-w> ./<cr>|                         " search: ctrlsf:仅限当前目录 敏感,非全词
-nnoremap <leader>cfwd :CtrlSF -S -W <C-r><C-w> ./<cr>|                      " search: ctrlsf:仅限当前目录 敏感,全词
+nnoremap <leader>cfwd :CtrlSF -R -S '(?<![A-Za-z0-9_-])<C-r><C-w>(?![A-Za-z0-9_-])' ./<cr>
+                                                                            " search: ctrlsf:仅限当前目录 敏感,全词
 
 nnoremap <leader>cfif :CtrlSF -I <C-r><C-w> %<cr>|                          " search: ctrlsf:当前文件 不敏感,非全词
 nnoremap <leader>cfsf :CtrlSF -S <C-r><C-w> %<cr>|                          " search: ctrlsf:当前文件 敏感,非全词
-nnoremap <leader>cfwf :CtrlSF -S -W <C-r><C-w> %<cr>|                       " search: ctrlsf:当前文件 敏感,全词
+nnoremap <leader>cfwf :CtrlSF -R -S '(?<![A-Za-z0-9_-])<C-r><C-w>(?![A-Za-z0-9_-])' %<cr>
+                                                                            " search: ctrlsf:当前文件 敏感,全词
 
 nnoremap <leader>cfmip :Rooter<cr> :CtrlSF -I |                             " search: ctrlsf:项目级 手动搜索,大小写不敏感
 nnoremap <leader>cfmic :CtrlSF -I |                                         " search: ctrlsf:当前目录递归 手动搜索,大小写不敏感
@@ -159,19 +163,23 @@ nnoremap <leader>cfmsf :CtrlSF -S  %|                                       " se
 
 vnoremap <leader>cfip y:Rooter<cr> :CtrlSF -I <C-r>"<cr>|                   " search: ctrlsf:项目级 不敏感,非全词
 vnoremap <leader>cfsp y:Rooter<cr> :CtrlSF -S <C-r>"<cr>|                   " search: ctrlsf:项目级 敏感,非全词
-vnoremap <leader>cfwp y:Rooter<cr> :CtrlSF -S -W <C-r>"<cr>|                " search: ctrlsf:项目级 敏感,全词
+vnoremap <leader>cfwp y:Rooter<cr> :CtrlSF -R -S '(?<![A-Za-z0-9_-])<C-r>"(?![A-Za-z0-9_-])'<cr>
+                                                                            " search: ctrlsf:项目级 敏感,全词
 
 vnoremap <leader>cfic y:CtrlSF -I <C-r>"<cr>|                               " search: ctrlsf:当前目录递归 不敏感,非全词
 vnoremap <leader>cfsc y:CtrlSF -S <C-r>"<cr>|                               " search: ctrlsf:当前目录递归 敏感,非全词
-vnoremap <leader>cfwc y:CtrlSF -S -W <C-r>"<cr>|                            " search: ctrlsf:当前目录递归 敏感,全词
+vnoremap <leader>cfwc y:CtrlSF -R -S '(?<![A-Za-z0-9_-])<C-r>"(?![A-Za-z0-9_-])'<cr>
+                                                                            " search: ctrlsf:当前目录递归 敏感,全词
 
 vnoremap <leader>cfid y:CtrlSF -I <C-r>" ./<cr>|                            " search: ctrlsf:仅限当前目录 不敏感,非全词
 vnoremap <leader>cfsd y:CtrlSF -S <C-r>" ./<cr>|                            " search: ctrlsf:仅限当前目录 敏感,非全词
-vnoremap <leader>cfwd y:CtrlSF -S -W <C-r>" ./<cr>|                         " search: ctrlsf:仅限当前目录 敏感,全词
+vnoremap <leader>cfwd y:CtrlSF -R -S '(?<![A-Za-z0-9_-])<C-r>"(?![A-Za-z0-9_-])' ./<cr>
+                                                                            " search: ctrlsf:仅限当前目录 敏感,全词
 
 vnoremap <leader>cfif y:CtrlSF -I <C-r>" %<cr>|                             " search: ctrlsf:当前文件 不敏感,非全词
 vnoremap <leader>cfsf y:CtrlSF -S <C-r>" %<cr>|                             " search: ctrlsf:当前文件 敏感,非全词
-vnoremap <leader>cfwf y:CtrlSF -S -W <C-r>" %<cr>|                          " search: ctrlsf:当前文件 敏感,全词
+vnoremap <leader>cfwf y:CtrlSF -R -S '(?<![A-Za-z0-9_-])<C-r>"(?![A-Za-z0-9_-])' %<cr>
+                                                                            " search: ctrlsf:当前文件 敏感,全词
 
 " 设置vimgrep的全局排除规则
 set wildignore=.git/**,tags,GPATH,GRTAGS,GTAGS
@@ -185,7 +193,7 @@ nnoremap <leader>vgsc :vimgrep /<C-r><C-w>/gj **/*<cr>|                     " se
 nnoremap <leader>vgwc :vimgrep /\<<C-r><C-w>\>/gj **/*<cr>|                 " search: vimgrep:当前目录递归 敏感,全词
 nnoremap <leader>vgiwc :vimgrep /\c\<<C-r><C-w>\>/gj **/*<cr>|              " search: vimgrep:当前目录递归 不敏感,全词
 
-nnoremap <leader>vgid :vimgrep /\c<C-r><C-w>/gj *<cr>|                      " search: vimgrep:仅限当前目录 不敏感,非全词
+nnoremap <leader>vgid :vimgrep /\c<C-r><C-w>/gj *<CR>|                      " search: vimgrep:仅限当前目录 不敏感,非全词
 nnoremap <leader>vgsd :vimgrep /<C-r><C-w>/gj *<cr>|                        " search: vimgrep:仅限当前目录 敏感,非全词
 nnoremap <leader>vgwd :vimgrep /\<<C-r><C-w>\>/gj *<cr>|                    " search: vimgrep:仅限当前目录 敏感,全词
 nnoremap <leader>vgiwd :vimgrep /\c\<<C-r><C-w>\>/gj *<cr>|                 " search: vimgrep:仅限当前目录 不敏感,全词
@@ -219,6 +227,10 @@ vnoremap <leader>vgif y:vimgrep /\c<C-r>"/gj %<cr>|                         " se
 vnoremap <leader>vgsf y:vimgrep /<C-r>"/gj %<cr>|                           " search: vimgrep:当前文件 敏感,非全词
 vnoremap <leader>vgwf y:vimgrep /\<<C-r>"\>/gj %<cr>|                       " search: vimgrep:当前文件 敏感,全词
 vnoremap <leader>vgiwf y:vimgrep /\c\<<C-r>"\>/gj %<cr>|                    " search: vimgrep:当前文件 不敏感,全词
+
+" vimgrep 只填充 quickfix，不自动显示；统一在命令完成后打开。
+" 手动 // 映射会在用户按 Enter 执行后触发同一个事件。
+autocmd QuickFixCmdPost vimgrep cwindow
 
 let g:regexPatterns = [
 \ '^：匹配行的开始。',
@@ -274,6 +286,8 @@ let g:ctrlsf_case_sensitive = 'yes'
 let g:ctrlsf_follow_symlinks = 0
 let g:ctrlsf_ignore_dir = ['docs/bak.md', '.gitignore']
 let g:ctrlsf_backend = 'rg'
+" PCRE2 lookaround：零宽边界，全词搜索不把边界字符算进高亮。
+let g:ctrlsf_extra_backend_args = {'rg': '--pcre2'}
 let g:ctrlsf_search_mode = 'async'
 let g:ctrlsf_winsize = '30%'
 " 默认按照字面意思搜 索
@@ -308,6 +322,12 @@ let g:ctrlsf_context = '-B 5 -A 3'
 " 根据项目文件，如 .svn .git 等等来确定项目根目录(因为我们当前有 Rooter 插件)
 let g:ctrlsf_default_root = 'project'
 let g:ctrlsf_extra_root_markers = ['.root', '.workspace', 'pyproject.toml']
+
+" 同时写入 quickfix，用 Vim 自带的 quickfix 历史栈翻旧搜索结果。
+let g:ctrlsf_populate_qflist = 1
+nnoremap <leader>cfo :colder<CR>:cwindow<CR>|    " search: ctrlsf:上一次搜索结果
+nnoremap <leader>cfn :cnewer<CR>:cwindow<CR>|    " search: ctrlsf:下一次搜索结果
+nnoremap <leader>cfh :chistory<CR>|              " search: ctrlsf:quickfix 历史列表
 
 " 结果不要默认折叠，需要的时候我们手动折叠即可
 let g:ctrlsf_fold_result = 0
