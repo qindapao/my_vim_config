@@ -67,5 +67,9 @@ if has('patch-9.2.0')
     " set diffopt+=context:3
 endif
 
+" diff 模式默认会强制 nowrap；followwrap 让窗口自己的 wrap 设置生效。
+" 代价：开启 wrap 后，竖排 diff 的行对齐可能变差。
+set diffopt+=followwrap
+
 " =====================File: diff.vim }======================= 对比相关 ================================================
 
