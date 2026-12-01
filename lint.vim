@@ -13,11 +13,12 @@
 
 " dense-analysis/ale {
 
-function! s:ToggleALEByFiletype()
+function! s:ApplyALEForFiletype()
+    " Only disable ALE for the configured filetypes, and only in this buffer.
+    " Never call ALEEnable here: ALEDisable is global, so enabling ALE for any
+    " other filetype would undo a manual :ALEDisable.
     if index(g:ale_disabled_filetypes, &filetype) >= 0
-        silent! ALEDisable
-    else
-        silent! ALEEnable
+        let b:ale_enabled = 0
     endif
 endfunction
 
@@ -26,8 +27,11 @@ endfunction
 let g:ale_lint_on_save = 0
 " 定义需要禁用 ALE 的文件类型列表
 let g:ale_disabled_filetypes = ['markdown', 'asciidocx', 'asciidoc', 'adoc', 'text', 'txt', 'zim', 'sh', 'bash']
-" 每次打开文件时判断是否禁用 ALE
-autocmd FileType * call s:ToggleALEByFiletype()
+" 每次打开文件时，只对当前 buffer 应用禁用列表，不改变全局开关
+augroup ALEFiletypePolicy
+    autocmd!
+    autocmd FileType * call s:ApplyALEForFiletype()
+augroup END
 
 
 " 设置格式化器
@@ -84,10 +88,10 @@ nnoremap <F9> :ALEFix<CR>
 
 " ----------------------------------------------------------------------------
 
-" 手动关闭ale(大部分的卡顿都是这里造成的,包括打开md文件)
-nnoremap <leader>af :ALEDisable<cr>| " lint: 关闭ale的语法检查
-" 手动打开ale
-nnoremap <leader>ao :ALEEnable<cr>| " lint: 打开ale的语法检查
+" 手动关闭当前 buffer 的 ALE
+nnoremap <leader>af :ALEDisableBuffer<cr>| " lint: 关闭当前 buffer 的 ALE 语法检查
+" 手动打开当前 buffer 的 ALE
+nnoremap <leader>ao :ALEEnableBuffer<cr>| " lint: 打开当前 buffer 的 ALE 语法检查
 
 " ----------------------------------------------------------------------------
 

@@ -92,8 +92,8 @@ let g:which_key_map_visual.t = {
 " --------------------ale, 标记, vimio-----------------------------------------
 let g:which_key_map.a = {
             \ 'name': "ale, (vimio)border 选择",
-            \ 'f': "关闭ale语法检查",
-            \ 'o': "打开ale语法检查",
+            \ 'f': "关闭当前 buffer 的 ale 语法检查",
+            \ 'o': "打开当前 buffer 的 ale 语法检查",
             \ 'm': { 
             \   "name": "标记注释",
             \   'a': "添加某一个标记注释",
