@@ -80,8 +80,9 @@ set diffopt+=filler
 autocmd OptionSet diff if &diff | setlocal nowrap | endif
 
 " filler 按需开关：大段新增/删除时对齐，平时保持紧凑。
-nnoremap <leader>df :set diffopt+=filler<CR>:diffupdate<CR>
-nnoremap <leader>dF :set diffopt-=filler<CR>:diffupdate<CR>
+" 这里显式用 <Space>：diff.vim 比 mapleader 的设置先加载。
+nnoremap <Space>df :set diffopt+=filler<CR>:diffupdate<CR>
+nnoremap <Space>dF :set diffopt-=filler<CR>:diffupdate<CR>
 
 " schellar 的 DiffAdd 只设了 cterm，DiffChange/DiffDelete 直接用 Normal 色，
 " 在 GUI diff 里会出现整块色块、文字不可读；这里统一覆盖成可读的前景/背景。
