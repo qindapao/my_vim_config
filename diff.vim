@@ -72,12 +72,16 @@ endif
 " 可选：hunk 上下文从 6 行收紧到 3 行，review 更紧凑
 " set diffopt+=context:3
 
-" filler 会在另一侧插入整块空白行，diff 看起来像大片色带。
-" 代码 diff 用紧凑 hunk；需要对齐时再手动 :set diffopt+=filler。
-set diffopt-=filler
+" filler 默认打开：大段新增/删除时左右保持对齐。
+" 需要紧凑查看时用 <leader>dF 关闭。
+set diffopt+=filler
 
 " 代码 diff 默认 nowrap，避免长行把 diff 行高拉乱。
 autocmd OptionSet diff if &diff | setlocal nowrap | endif
+
+" filler 按需开关：大段新增/删除时对齐，平时保持紧凑。
+nnoremap <leader>df :set diffopt+=filler<CR>:diffupdate<CR>
+nnoremap <leader>dF :set diffopt-=filler<CR>:diffupdate<CR>
 
 " schellar 的 DiffAdd 只设了 cterm，DiffChange/DiffDelete 直接用 Normal 色，
 " 在 GUI diff 里会出现整块色块、文字不可读；这里统一覆盖成可读的前景/背景。
