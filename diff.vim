@@ -60,16 +60,41 @@ command! -nargs=? Diff call GitDiff(<q-args>)
 
 " ----------------------------------------------------------------------------
 " 9.2：inline:char / indent-heuristic 已是默认值，不用再设
-" 这里只补「diff 算法」和「行内配对」；9.1 走 else 分支，保持原样
+" 只保留 histogram；不要用 linematch:60：
+"   - 它会把 hunk 切得很碎，产生大量 filler 色块
+"   - 代码 review 需要的是连续 hunk，不是逐行配对
 if has('patch-9.2.0')
-    set diffopt+=algorithm:histogram,linematch:60
-    " 可选：hunk 上下文从 6 行收紧到 3 行，review 更紧凑
-    " set diffopt+=context:3
+    set diffopt=internal,algorithm:histogram,closeoff
+else
+    set diffopt=internal,closeoff
 endif
 
-" diff 模式默认会强制 nowrap；followwrap 让窗口自己的 wrap 设置生效。
-" 代价：开启 wrap 后，竖排 diff 的行对齐可能变差。
-set diffopt+=followwrap
+" 可选：hunk 上下文从 6 行收紧到 3 行，review 更紧凑
+" set diffopt+=context:3
+
+" filler 会在另一侧插入整块空白行，diff 看起来像大片色带。
+" 代码 diff 用紧凑 hunk；需要对齐时再手动 :set diffopt+=filler。
+set diffopt-=filler
+
+" 代码 diff 默认 nowrap，避免长行把 diff 行高拉乱。
+autocmd OptionSet diff if &diff | setlocal nowrap | endif
+
+" schellar 的 DiffAdd 只设了 cterm，DiffChange/DiffDelete 直接用 Normal 色，
+" 在 GUI diff 里会出现整块色块、文字不可读；这里统一覆盖成可读的前景/背景。
+" ColorScheme 事件确保切主题后仍然生效。
+function! s:SetDiffColors()
+    highlight DiffAdd    guifg=#103010 guibg=#b7e4b7 ctermfg=0 ctermbg=10 gui=NONE cterm=NONE
+    highlight DiffChange guifg=#3a3000 guibg=#fff2b3 ctermfg=0 ctermbg=11 gui=NONE cterm=NONE
+    highlight DiffDelete guifg=#4a1010 guibg=#ffd6d6 ctermfg=0 ctermbg=9  gui=NONE cterm=NONE
+    highlight DiffText   guifg=#000000 guibg=#ffcc66 ctermfg=0 ctermbg=11 gui=NONE cterm=NONE
+endfunction
+
+augroup DiffColors
+    autocmd!
+    autocmd ColorScheme * call s:SetDiffColors()
+augroup END
+
+call s:SetDiffColors()
 
 " =====================File: diff.vim }======================= 对比相关 ================================================
 
