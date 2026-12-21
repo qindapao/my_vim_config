@@ -26,7 +26,8 @@ chcp 65001 >nul
 
 rem Explicitly require the use of UTF-8 locale to avoid some programs falling back to ANSI/GBK
 set "LANG=zh_CN.UTF-8"
-set "LC_ALL=zh_CN.UTF-8"
+rem === LC_ALL这里不要覆盖，不然后面设置的所有locale变量都会失效 ===
+REM set "LC_ALL=zh_CN.UTF-8"
 
 if "%DEBUG%"=="1" (
   echo [wrapper] MSYS2_ROOT=%MSYS2_ROOT%
@@ -36,11 +37,13 @@ if "%DEBUG%"=="1" (
   echo [wrapper] LANG=%LANG% LC_ALL=%LC_ALL%
 )
 
-rem === No parameters: enter interactive bash ===
-if "%~1"=="" (
-    "%MSYS2_ROOT%\usr\bin\bash.exe" --login -i %*
-    exit /b %ERRORLEVEL%
-)
+rem === Interactive modes ===
+rem No parameters: open mintty and also keep this terminal as interactive bash.
+rem --mintty: open mintty only.
+rem --console: use only the old interactive bash in the current terminal.
+if "%~1"=="" goto :run_both
+if /I "%~1"=="--mintty" goto :run_mintty
+if /I "%~1"=="--console" goto :run_console
 
 rem === With parameters: execute asciio to open the file ===
 set "APP=asciio"
@@ -55,5 +58,26 @@ if "%DEBUG%"=="1" (
 
 rem Enter the MSYS2 login environment, execute the command once and exit
 start "" "%MSYS2_ROOT%\usr\bin\bash.exe" --login -c "%APP% \"%MSYS_FILE%\""
+exit /b %ERRORLEVEL%
+
+:run_mintty
+if exist "%MSYS2_ROOT%\usr\bin\mintty.exe" (
+    start "" "%MSYS2_ROOT%\usr\bin\mintty.exe" -i "/ucrt64.ico" -t "UCRT64" "/usr/bin/bash.exe" -l -i
+    exit /b 0
+)
+
+rem Fallback when mintty is not installed
+"%MSYS2_ROOT%\usr\bin\bash.exe" --login -i
+exit /b %ERRORLEVEL%
+
+:run_console
+"%MSYS2_ROOT%\usr\bin\bash.exe" --login -i
+exit /b %ERRORLEVEL%
+
+:run_both
+if exist "%MSYS2_ROOT%\usr\bin\mintty.exe" (
+    start "" "%MSYS2_ROOT%\usr\bin\mintty.exe" -i "/ucrt64.ico" -t "UCRT64" "/usr/bin/bash.exe" -l -i
+)
+"%MSYS2_ROOT%\usr\bin\bash.exe" --login -i
 exit /b %ERRORLEVEL%
 
