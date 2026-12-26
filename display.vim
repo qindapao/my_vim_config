@@ -22,8 +22,8 @@ let g:lightline = {
 " --------vim-indent-guides {-------------------------------------------------
 let g:indent_guides_enable_on_vim_startup = 1
 let g:indent_guides_guide_size = 1
-autocmd filetype zim,markdown silent set conceallevel=2
-autocmd FileType * if &ft != 'zim' && &ft != 'markdown' | set conceallevel=0 | endif
+autocmd FileType zim,markdown silent setlocal conceallevel=2
+autocmd FileType * if &ft != 'zim' && &ft != 'markdown' && &ft != 'nerdtree' | setlocal conceallevel=0 | endif
 let g:indent_guides_auto_colors = 0
 " 具體的顔色配置和主題綁定
 
